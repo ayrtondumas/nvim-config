@@ -1,0 +1,72 @@
+local gemini_chat_input_template =
+  '{{{language}}}\n{{{tab}}}\n<contextBeforeCursor>\n{{{context_before_cursor}}}<cursorPosition>\n<contextAfterCursor>\n{{{context_after_cursor}}}'
+
+return {
+  -- {
+  --   'milanglacier/minuet-ai.nvim',
+  --   config = function()
+  --     require('minuet').setup {
+  --       lsp = {
+  --         enabled_ft = { 'py', 'java', 'cpp' },
+  --
+  --         -- Enables automatic completion triggering using `vim.lsp.completion.enable`
+  --         enabled_auto_trigger_ft = { 'py', 'python', 'lua', 'java' },
+  --       },
+  --       virtualtext = {
+  --         auto_trigger_ft = { 'py', 'python', 'lua', 'java' },
+  --         keymap = {
+  --           -- accept whole completion
+  --           accept = '<C-Space>',
+  --           -- accept one line
+  --           accept_line = '<C-Y>',
+  --           -- accept n lines (prompts for number)
+  --           -- e.g. "A-z 2 CR" will accept 2 lines
+  --           accept_n_lines = '<A-z>',
+  --           -- Cycle to prev completion item, or manually invoke completion
+  --           prev = '<A-[>',
+  --           -- Cycle to next completion item, or manually invoke completion
+  --           next = '<A-]>',
+  --           dismiss = '<A-e>',
+  --         },
+  --       },
+  --       provider = 'openai',
+  --
+  --       provider_options = {
+  --         openai = {
+  --           model = 'gpt-4.1-mini',
+  --           chat_input = { template = gemini_chat_input_template },
+  --           system = {
+  --             prompt = function()
+  --               if vim.bo.ft == 'tex' then
+  --                 return [[your prompt for completing prose.]]
+  --               else
+  --                 return require('minuet.config').default_system.prompt
+  --               end
+  --             end,
+  --           },
+  --           few_shots = function()
+  --             if vim.bo.ft == 'tex' then
+  --               return {
+  --                 -- your few shots examples for prose
+  --               }
+  --             else
+  --               return require('minuet.config').default_few_shots
+  --             end
+  --           end,
+  --           stream = true,
+  --           api_key = 'OPENAI_API_KEY',
+  --           optional = {
+  --             -- pass any additional parameters you want to send to OpenAI request,
+  --             -- e.g.
+  --             -- stop = { 'end' },
+  --             -- max_tokens = 256,
+  --             -- top_p = 0.9,
+  --             -- reasoning_effort = 'minimal'
+  --           },
+  --         },
+  --       },
+  --     }
+  --   end,
+  -- },
+  -- { 'hrsh7th/nvim-cmp' },
+}

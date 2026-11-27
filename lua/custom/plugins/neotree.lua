@@ -1,11 +1,9 @@
 local opts = { noremap = true, silent = true }
 vim.keymap.set('n', '<leader>tc', ':Neotree filesystem reveal<cr>', opts)
 vim.keymap.set('n', '<leader>tt', ':Neotree toggle<cr>', opts)
-vim.g.nvim_tree_hijack_netrw = 1
 
 return {
   'nvim-neo-tree/neo-tree.nvim',
-  branch = 'v3.x',
   dependencies = {
     'nvim-lua/plenary.nvim',
     'nvim-tree/nvim-web-devicons', -- not strictly required, but recommended
@@ -19,6 +17,7 @@ return {
         hide_dotfiles = false,
         hide_gitignored = true,
       },
+      hijack_netrw_behavior = 'open_default',
     },
   },
 }

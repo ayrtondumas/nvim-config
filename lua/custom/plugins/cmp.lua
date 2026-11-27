@@ -42,6 +42,9 @@ return { -- Autocompletion
           luasnip.lsp_expand(args.body)
         end,
       },
+      experimental = {
+        ghost_text = { hlgroup = 'Comment' },
+      },
       completion = { completeopt = 'menu,menuone,noinsert' },
 
       -- For an understanding of why these mappings were
@@ -57,7 +60,7 @@ return { -- Autocompletion
         -- Manually trigger a completion from nvim-cmp.
         --  Generally you don't need this, because nvim-cmp will display
         --  completions whenever it has completion options available.
-        ['<C-Space>'] = cmp.mapping.complete {},
+        -- ['<C-Space>'] = require('minuet').make_cmp_map(),
 
         -- Think of <c-l> as moving to the right of your snippet expansion.
         --  So if you have a snippet that's like:
@@ -81,7 +84,15 @@ return { -- Autocompletion
         -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
         --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
       },
+      performance = {
+        -- It is recommended to increase the timeout duration due to
+        -- the typically slower response speed of LLMs compared to
+        -- other completion sources. This is not needed when you only
+        -- need manual completion.
+        fetching_timeout = 2000,
+      },
       sources = {
+        { name = 'minuet' },
         { name = 'nvim_lsp' },
         { name = 'luasnip' },
         { name = 'path' },

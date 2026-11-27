@@ -5,7 +5,7 @@ vim.g.maplocalleader = ' '
 vim.g.have_nerd_font = false
 
 vim.opt.number = true
--- vim.opt.relativenumber = true
+vim.opt.relativenumber = true
 
 -- Enable mouse mode, can be useful for resizing splits for example!
 vim.opt.mouse = 'a'
@@ -81,6 +81,20 @@ vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagn
 -- or just use <C-\><C-n> to exit terminal mode
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 -- transparent_bg
+
+vim.diagnostic.config {
+  underline = true,
+  virtual_text = {
+    prefix = '',
+    severity = nil,
+    source = 'if_many',
+    format = nil,
+  },
+
+  signs = true,
+  severity_sort = true,
+  update_in_insert = false,
+}
 
 -- theme
 return {
